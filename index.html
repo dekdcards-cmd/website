@@ -8,6 +8,7 @@
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="/icon.png">
 <link rel="apple-touch-icon" href="/icon.png">
+<link rel="preload" href="/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/site.css">
 <style>
   html { scroll-behavior: smooth; scroll-padding-top: 64px; }
@@ -67,18 +68,79 @@
 <section class="band">
   <div class="wrap">
     <h2>The deks</h2>
-    <p class="sub">Each dek is built around 10 elements. Every card shows its elements down the side, so related ideas are one tap away.</p>
+    <p class="sub">Each dek is built around 10 elements. Every card shows its elements down the side, so related ideas are one tap away. Tap a dek to flip it.</p>
     <div class="deks">
-      <div class="dek associates"><div>
-        <h3>Associates</h3>
-        <p>For associates and teachers working as a team. Talk through a couple each week, use them in 1:1 coaching, or support goal work.</p>
-        <p class="count">Includes idea and scenario cards</p>
-      </div></div>
-      <div class="dek leadership"><div>
-        <h3>Leadership</h3>
-        <p>For people and teams growing their capacity to lead. Five elements look inward, five look outward.</p>
-        <p class="count">From vision to communication</p>
-      </div></div>
+
+      <button class="flip associates" type="button" aria-pressed="false" aria-label="Associates dek. Tap to flip.">
+        <span class="flip-inner">
+          <span class="face front">
+            <span class="dek-kicker">Dek 1</span>
+            <span class="dek-title">Associates</span>
+            <span class="dek-desc">Conversations for associates and teachers working as a team.</span>
+            <span class="specs">
+              <span><b>60+</b> cards</span>
+              <span><b>380+</b> questions</span>
+              <span><b>10</b> elements</span>
+            </span>
+            <span class="elements">Temperament · Personal Growth · Feedback · Relationships · Collaboration · Ethics &amp; Legal · Instruction · Behavior · Child Development · System</span>
+            <span class="extra">Plus idea and scenario cards with key terms and real situations.</span>
+            <span class="flip-hint">Tap to see who it’s for ↻</span>
+          </span>
+          <span class="face back">
+            <span class="dek-title">Who it’s for</span>
+            <span class="list">
+              <span>Paraprofessionals and associates</span>
+              <span>Teachers who work alongside them</span>
+              <span>Coaches and team leads</span>
+              <span>Training and teacher-prep programs</span>
+            </span>
+            <span class="dek-subhead">Ways to use it</span>
+            <span class="list">
+              <span>Talk through a card or two each week</span>
+              <span>1:1 coaching and check-ins</span>
+              <span>Goal setting and growth plans</span>
+              <span>Onboarding new team members</span>
+            </span>
+            <span class="flip-hint">Tap to flip back ↻</span>
+          </span>
+        </span>
+      </button>
+
+      <button class="flip leadership" type="button" aria-pressed="false" aria-label="Leadership dek. Tap to flip.">
+        <span class="flip-inner">
+          <span class="face front">
+            <span class="dek-kicker">Dek 2</span>
+            <span class="dek-title">Leadership</span>
+            <span class="dek-desc">For people and teams growing their capacity to lead.</span>
+            <span class="specs">
+              <span><b>50+</b> cards</span>
+              <span><b>390+</b> questions</span>
+              <span><b>10</b> elements</span>
+            </span>
+            <span class="elements"><i>Looking inward:</i> Vision · Analyze · Comply · Execute · Decide<br><i>Looking outward:</i> Communicate · Bridge · Grow/Support · Belief/Hope · Heartbeat/Awareness</span>
+            <span class="extra">Five elements focus on yourself, five on the people you lead.</span>
+            <span class="flip-hint">Tap to see who it’s for ↻</span>
+          </span>
+          <span class="face back">
+            <span class="dek-title">Who it’s for</span>
+            <span class="list">
+              <span>New and emerging leaders</span>
+              <span>Supervisors and team leads</span>
+              <span>Leadership teams</span>
+              <span>Coaches and mentors</span>
+            </span>
+            <span class="dek-subhead">Ways to use it</span>
+            <span class="list">
+              <span>Personal reflection</span>
+              <span>1:1 mentoring</span>
+              <span>Team meetings and retreats</span>
+              <span>Leadership courses and cohorts</span>
+            </span>
+            <span class="flip-hint">Tap to flip back ↻</span>
+          </span>
+        </span>
+      </button>
+
     </div>
   </div>
 </section>
@@ -136,6 +198,14 @@
     });
     land();
   })();
+
+  // Dek cards flip when tapped.
+  document.querySelectorAll('.flip').forEach(function (card) {
+    card.addEventListener('click', function () {
+      var on = card.classList.toggle('flipped');
+      card.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  });
 </script>
 </body>
 </html>
