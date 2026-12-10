@@ -4,59 +4,102 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Dekd — Cards for Growth</title>
-<meta name="description" content="Dekd — card deks designed to help you focus, reflect, and grow. Coming soon for iPhone and iPad.">
+<meta name="description" content="Dekd — card deks designed to help you focus, reflect, and grow, on your own or with a team. Coming soon for iPhone and iPad.">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="/icon.png">
 <link rel="apple-touch-icon" href="/icon.png">
 <link rel="stylesheet" href="/site.css">
 <style>
-  body {
-    min-height: 100vh;
-    min-height: 100svh;
-    display: flex;
-    flex-direction: column;
-  }
-  main {
-    flex: 1;
+  html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+  .hero {
+    min-height: calc(88vh - 60px);
+    min-height: calc(88svh - 60px);
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 48px 24px 24px;
+    padding: 40px 24px 24px;
     text-align: center;
   }
-  main .brand { margin: 0; }
+  .hero .brand { margin: 0; }
   .lede {
-    margin: 48px auto 0;
+    margin: 44px auto 0;
     max-width: 22em;
     font-size: 22px;
     line-height: 1.35;
     font-weight: 600;
   }
-  .soon {
-    margin: 18px 0 56px;
-    color: var(--muted);
-    font-size: 17px;
-  }
+  .soon { margin: 16px 0 48px; color: var(--muted); font-size: 17px; }
   @media (min-width: 700px) {
-    main .brand { font-size: 80px; }
-    main .tagline { font-size: 24px; }
+    .hero .brand { font-size: 80px; }
+    .hero .tagline { font-size: 24px; }
     .lede { font-size: 26px; }
   }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
 </head>
 <body>
-<main>
+<header class="topbar"><a class="brand" href="/" aria-label="Dekd home"><img src="/icon.png" alt="">Dekd</a><nav><a href="#features">Features</a><a href="/support">Support</a><a href="/privacy">Privacy</a></nav></header>
+
+<section class="hero">
   <h1 class="brand"><img src="/icon.png" alt="">Dekd<img src="/icon.png" alt=""></h1>
   <p class="tagline">Cards for Growth</p>
-
   <p class="lede">A system of card deks designed to help you focus, reflect, and grow.</p>
   <p class="soon">Coming soon for iPhone and iPad.</p>
-
   <button class="cards" type="button" aria-label="Replay the card animation">
     <span></span><span></span><span></span><span></span><span></span>
   </button>
-</main>
+</section>
+
+<section class="band" id="features">
+  <div class="wrap">
+    <h2>Good questions, ready when you are</h2>
+    <p class="sub">Each card opens a conversation worth having, with your team or with yourself.</p>
+    <div class="stats">
+      <div class="stat"><b>2</b><span>deks</span></div>
+      <div class="stat"><b>100+</b><span>cards</span></div>
+      <div class="stat"><b>750+</b><span>questions</span></div>
+      <div class="stat"><b>10</b><span>elements per dek</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>The deks</h2>
+    <p class="sub">Each dek is built around 10 elements. Every card shows its elements down the side, so related ideas are one tap away.</p>
+    <div class="deks">
+      <div class="dek associates"><div>
+        <h3>Associates</h3>
+        <p>For associates and teachers working as a team. Talk through a couple each week, use them in 1:1 coaching, or support goal work.</p>
+        <p class="count">Includes idea and scenario cards</p>
+      </div></div>
+      <div class="dek leadership"><div>
+        <h3>Leadership</h3>
+        <p>For people and teams growing their capacity to lead. Five elements look inward, five look outward.</p>
+        <p class="count">From vision to communication</p>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>Made for reflection, solo or together</h2>
+    <p class="sub">Simple tools that keep the focus on the conversation, not the phone.</p>
+    <div class="features">
+      <div class="feature"><h3>Build a hand</h3><p>Pull a few cards into your hand to shape a meeting, a coaching session, or a quiet moment on your own.</p></div>
+      <div class="feature"><h3>Search or draw</h3><p>Find cards by element or word, or draw a few at random and see where they lead.</p></div>
+      <div class="feature blue"><h3>Read together in person</h3><p>Group Session shares your hand with a QR code. No internet needed.</p></div>
+      <div class="feature blue"><h3>Read together remotely</h3><p>Coaching Session lets everyone see the same card, wherever they are.</p></div>
+      <div class="feature"><h3>Private notes</h3><p>Write notes on any card. They stay on your device unless you choose to share them.</p></div>
+      <div class="feature"><h3>Guided help</h3><p>Short tutorials and ready-made protocols walk you through each step.</p></div>
+    </div>
+    <div class="closing">
+      <p>Coming soon for iPhone and iPad.</p>
+    </div>
+  </div>
+</section>
 
 <footer class="site-footer">
   <a href="/support">Support</a><a href="/privacy">Privacy</a>
@@ -74,9 +117,8 @@
     }
     function land() {
       pickBlue();
-      requestAnimationFrame(function () {
-        requestAnimationFrame(function () { row.classList.add('landed'); });
-      });
+      void row.offsetWidth; // apply the starting position before landing
+      setTimeout(function () { row.classList.add('landed'); }, 30);
     }
     row.addEventListener('click', function () {
       row.classList.remove('landed');
