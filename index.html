@@ -4,36 +4,86 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Dekd — Cards for Growth</title>
-<meta name="description" content="Dekd — Cards for Growth. Coming soon.">
+<meta name="description" content="Dekd — card deks designed to help you focus, reflect, and grow. Coming soon for iPhone and iPad.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/icon.png">
+<link rel="apple-touch-icon" href="/icon.png">
+<link rel="stylesheet" href="/site.css">
 <style>
-  html, body {
-    margin: 0;
-    height: 100%;
-    background: #000;
+  body {
+    min-height: 100vh;
+    min-height: 100svh;
     display: flex;
+    flex-direction: column;
+  }
+  main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
-  }
-  img {
-    max-width: 100%;
-    max-height: 100%;
-    width: auto;
-    height: auto;
-  }
-  .legal {
-    position: fixed;
-    bottom: 12px;
-    left: 0;
-    right: 0;
+    padding: 48px 24px 24px;
     text-align: center;
-    font: 13px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
   }
-  .legal a { color: #8a8a8a; text-decoration: none; }
-  .legal a:hover { color: #ccc; text-decoration: underline; }
+  main .brand { margin: 0; }
+  .lede {
+    margin: 48px auto 0;
+    max-width: 22em;
+    font-size: 22px;
+    line-height: 1.35;
+    font-weight: 600;
+  }
+  .soon {
+    margin: 18px 0 56px;
+    color: var(--muted);
+    font-size: 17px;
+  }
+  @media (min-width: 700px) {
+    main .brand { font-size: 80px; }
+    main .tagline { font-size: 24px; }
+    .lede { font-size: 26px; }
+  }
 </style>
 </head>
 <body>
-  <img src="getdekd.png" alt="Get ready to get Dekd. Cards for growth. Coming soon.">
-  <footer class="legal"><a href="/support">Support</a> &nbsp;·&nbsp; <a href="/privacy">Privacy</a></footer>
+<main>
+  <h1 class="brand"><img src="/icon.png" alt="">Dekd<img src="/icon.png" alt=""></h1>
+  <p class="tagline">Cards for Growth</p>
+
+  <p class="lede">A system of card deks designed to help you focus, reflect, and grow.</p>
+  <p class="soon">Coming soon for iPhone and iPad.</p>
+
+  <button class="cards" type="button" aria-label="Replay the card animation">
+    <span></span><span></span><span></span><span></span><span></span>
+  </button>
+</main>
+
+<footer class="site-footer">
+  <a href="/support">Support</a><a href="/privacy">Privacy</a>
+</footer>
+
+<script>
+  // Same as the app's front menu: five cards drop in, one random card is blue.
+  // Tap the row to send them away and drop them in again.
+  (function () {
+    var row = document.querySelector('.cards');
+    var cards = row.querySelectorAll('span');
+    function pickBlue() {
+      var b = Math.floor(Math.random() * cards.length);
+      cards.forEach(function (c, i) { c.classList.toggle('blue', i === b); });
+    }
+    function land() {
+      pickBlue();
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () { row.classList.add('landed'); });
+      });
+    }
+    row.addEventListener('click', function () {
+      row.classList.remove('landed');
+      setTimeout(land, 900);
+    });
+    land();
+  })();
+</script>
 </body>
 </html>

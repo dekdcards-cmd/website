@@ -1,0 +1,114 @@
+/* Dekd site styles. Matches the app's front menu: black background, the
+   "Dekd" serif wordmark between two icon marks, gray "Cards for Growth",
+   dark rounded panels, and the green/blue card row.
+
+   Fonts: no font files are hosted here. ui-serif and system-ui ask each
+   device for its own built-in fonts (New York and SF on Apple devices, so
+   the site matches the app there); other devices fall back to their own
+   serif and sans-serif fonts. */
+
+:root {
+  color-scheme: dark;
+  --bg: #000;
+  --panel: #262626;
+  --text: #fff;
+  --muted: #8e8e93;
+  --body: #d6d6d6;
+  --green: #67ce67;
+  --blue: #3f8ef7;
+  --orange: #ff9230;
+  --link: #9cc7ff;
+  --serif: ui-serif, "New York", Georgia, "Times New Roman", serif;
+  --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+html, body { margin: 0; background: var(--bg); color: var(--text); }
+body { font: 17px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+a { color: var(--link); }
+
+/* Wordmark: icon · Dekd · icon, as on the app's front menu */
+.brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3em;
+  font: 700 56px/1 var(--serif);
+  color: var(--text);
+  text-decoration: none;
+  letter-spacing: -0.01em;
+}
+.brand img {
+  width: 0.9em;
+  height: 0.9em;
+  border-radius: 22%;
+}
+.tagline {
+  margin: 10px 0 0;
+  text-align: center;
+  color: var(--muted);
+  font-size: 20px;
+}
+
+/* Small header for inner pages */
+.site-header { padding: 28px 20px 0; }
+.site-header .brand { font-size: 32px; }
+
+/* Card row: five cards, one random blue, dropping in like the app */
+.cards {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  padding: 8px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  background: none;
+  border: 0;
+}
+.cards span {
+  width: 32px;
+  height: 44px;
+  border-radius: 4px;
+  background: var(--green);
+  opacity: 0;
+  transform: translateY(-400px) rotate(var(--r));
+  transition:
+    transform 0.9s cubic-bezier(0.34, 1.45, 0.64, 1) var(--d),
+    opacity 0.5s ease-out var(--d);
+}
+.cards span:nth-child(1) { --r: -18deg; --d: 0s; }
+.cards span:nth-child(2) { --r: 10deg;  --d: 0.12s; }
+.cards span:nth-child(3) { --r: -8deg;  --d: 0.24s; }
+.cards span:nth-child(4) { --r: 14deg;  --d: 0.36s; }
+.cards span:nth-child(5) { --r: -12deg; --d: 0.48s; }
+.cards span.blue { background: var(--blue); }
+.cards.landed span { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .cards span { transition: none; }
+}
+
+/* Footer links */
+.site-footer {
+  text-align: center;
+  font-size: 14px;
+  color: var(--muted);
+  padding: 24px 20px 32px;
+}
+.site-footer a { color: var(--muted); text-decoration: none; margin: 0 10px; }
+.site-footer a:hover { color: var(--text); text-decoration: underline; }
+
+/* Inner pages (privacy, support) */
+.page { max-width: 680px; margin: 0 auto; padding: 32px 20px 16px; }
+.page h1 { font: 700 2rem/1.2 var(--serif); margin: 0 0 8px; }
+.page h2 { font-size: 1.2rem; margin: 2.2em 0 0.5em; }
+.page p, .page li { color: var(--body); }
+.page ul { padding-left: 1.2em; }
+.page li { margin-bottom: 0.6em; }
+.page strong { color: var(--text); }
+.page .meta { color: var(--muted); margin: 0 0 2em; }
+.page .panel {
+  background: var(--panel);
+  border-radius: 14px;
+  padding: 4px 20px;
+  margin: 1.5em 0;
+}
