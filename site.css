@@ -277,3 +277,25 @@ a { color: var(--link); }
 
 .closing { text-align: center; padding: 40px 0 8px; }
 .closing p { color: var(--muted); margin: 0 0 20px; }
+
+/* "Made by hand" band: a white card, like the app's card faces */
+.handmade {
+  max-width: 640px;
+  margin: 0 auto;
+  background: #fff;
+  color: #111;
+  border-radius: 14px;
+  padding: 30px 28px 22px;
+  text-align: center;
+  box-shadow: 0 0 0 10px var(--green);
+}
+.handmade h2 { color: #111; margin: 0 0 12px; }
+.handmade p { color: #222; font-size: 1.1rem; margin: 0 0 14px; }
+.handmade .small { color: #555; font-size: 15px; }
+.handmade a { color: #1a5fc4; }
+
+/* Narrow phones: show only the icon in the menu bar so all links fit */
+@media (max-width: 480px) {
+  .topbar .brand { font-size: 0; }
+  .topbar .brand img { width: 30px; height: 30px; }
+}
