@@ -220,7 +220,7 @@ a { color: var(--link); }
 
 .stats {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 12px;
 }
 .stat {
@@ -231,7 +231,7 @@ a { color: var(--link); }
 }
 .stat b { display: block; font: 700 2.2rem/1.1 var(--serif); color: var(--text); }
 .stat span { color: var(--muted); font-size: 15px; }
-@media (max-width: 640px) { .stats { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 640px) { .stats { gap: 8px; } .stat { padding: 16px 6px; } }
 
 .deks { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 @media (max-width: 640px) { .deks { grid-template-columns: 1fr; } }
@@ -378,3 +378,48 @@ a { color: var(--link); }
 @media (prefers-reduced-motion: reduce) {
   .flip-inner { transition: none; }
 }
+
+/* Real cards: actual card images that flip, square corners like the app */
+.real-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 330px));
+  justify-content: center;
+  gap: 40px;
+  margin-top: 8px;
+}
+@media (max-width: 640px) { .real-cards { grid-template-columns: minmax(0, 320px); gap: 36px; } }
+.real { margin: 0; }
+.card-flip { transition: transform 0.4s ease; }
+.real:nth-child(1) .card-flip { transform: rotate(-2deg); }
+.real:nth-child(2) .card-flip { transform: rotate(2deg); }
+.card-flip:hover, .card-flip:focus-visible { transform: rotate(0); }
+.card-flip img {
+  grid-area: 1 / 1;
+  display: block;
+  width: 100%;
+  height: auto;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 22px 50px rgba(255, 255, 255, 0.07);
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+.card-flip img.back { transform: rotateY(180deg); }
+.real figcaption { margin-top: 16px; text-align: center; color: var(--muted); font-size: 15px; }
+
+/* Small watercolor tiles inside the "Made by hand" box */
+.art-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 4px 0 18px; }
+.art-row img { display: block; width: 100%; height: auto; }
+@media (max-width: 520px) { .art-row { grid-template-columns: repeat(2, 1fr); } }
+@media (prefers-reduced-motion: reduce) { .card-flip { transition: none; } }
+.card-flip .flip-inner { grid-template-columns: minmax(0, 1fr); }
+.real { min-width: 0; }
+
+/* Depth: one page-long fade, black at the top and bottom, dark gray in the middle */
+body {
+  background: linear-gradient(to bottom, #000 0%, #000 12%, #1a1a1c 38%, #1a1a1c 62%, #000 88%, #000 100%);
+}
+
+/* Depth: a soft rectangular glow in each dek's color around its real card */
+.real:nth-child(1) { --glow: rgba(214, 40, 122, 0.35); }
+.real:nth-child(2) { --glow: rgba(218, 223, 80, 0.25); }
+.card-flip img { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 0 36px 2px var(--glow); }
+.showcase { overflow: hidden; }
