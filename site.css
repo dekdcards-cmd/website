@@ -423,3 +423,22 @@ body {
 .real:nth-child(2) { --glow: rgba(218, 223, 80, 0.25); }
 .card-flip img { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 0 36px 2px var(--glow); }
 .showcase { overflow: hidden; }
+
+/* Real cards: rounded corners like a printed card (1/8" on a 2.5" x 3.5" card) */
+.card-flip img { border-radius: 5% / 3.57%; }
+
+/* Anything that flips: a turn-over cursor (Dekd-orange circular arrows, dark outline
+   so it shows on both the white card and the dark page), and, where a mouse
+   can hover, a slight turn toward flipping as a hint. */
+.flip {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cg fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7.9 16.8A12.5 12.5 0 0 1 31.3 14.7M33.1 9.0L31.3 14.7L25.8 12.4M32.1 23.2A12.5 12.5 0 0 1 8.7 25.3M6.9 31.0L8.7 25.3L14.2 27.6' stroke='%23000' stroke-width='6.5'/%3E%3Cpath d='M7.9 16.8A12.5 12.5 0 0 1 31.3 14.7M33.1 9.0L31.3 14.7L25.8 12.4M32.1 23.2A12.5 12.5 0 0 1 8.7 25.3M6.9 31.0L8.7 25.3L14.2 27.6' stroke='%23ff9230' stroke-width='3.5'/%3E%3C/g%3E%3C/svg%3E") 20 20, pointer;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .flip:hover .flip-inner { transform: rotateY(-14deg); }
+  .flip.flipped:hover .flip-inner { transform: rotateY(166deg); }
+}
+
+/* Self-Control's back is partly blurred (a Full Dek card): say so, but only
+   while the back is showing. Space is kept so the page doesn't jump. */
+.blur-note { display: block; font-size: 14px; opacity: 0; transition: opacity 0.3s ease; }
+.real:has(.flipped) .blur-note { opacity: 1; }
