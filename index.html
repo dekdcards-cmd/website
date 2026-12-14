@@ -288,10 +288,16 @@
     // check each card's untransformed layout position on scroll instead.
     var reals = Array.prototype.slice.call(document.querySelectorAll('.real'));
     function layoutTop(el) { var y = 0; while (el) { y += el.offsetTop; el = el.offsetParent; } return y; }
+    // Measure the cards' positions once (and again on resize), not on every scroll frame.
+    var realSpots = [];
+    function measureReals() { realSpots = reals.map(function (el) { return [layoutTop(el), el.offsetHeight]; }); }
+    measureReals();
+    window.addEventListener('load', measureReals);
+    window.addEventListener('resize', measureReals);
     function checkReals() {
       var top = window.scrollY, bottom = top + window.innerHeight;
-      reals.forEach(function (el) {
-        var y = layoutTop(el), h = el.offsetHeight;
+      reals.forEach(function (el, i) {
+        var y = realSpots[i][0], h = realSpots[i][1];
         var seen = Math.max(0, Math.min(bottom, y + h) - Math.max(top, y)) / h;
         if (!el.classList.contains('in') && seen >= 0.2) el.classList.add('in');
         else if (el.classList.contains('in') && seen === 0) snapBack([el], 'in');

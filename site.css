@@ -182,9 +182,8 @@ a { color: var(--link); }
   justify-content: space-between;
   gap: 16px;
   padding: 12px 20px;
-  background: rgba(0, 0, 0, 0.82);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
+  /* Near-solid black, no backdrop blur: the blur made fast scrolling choppy in Chrome. */
+  background: rgba(0, 0, 0, 0.94);
   border-bottom: 1px solid #1c1c1e;
 }
 .topbar .brand { font-size: 26px; justify-content: flex-start; }
