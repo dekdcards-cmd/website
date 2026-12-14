@@ -237,13 +237,19 @@
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     function onView(el, threshold, enter, leave) {
       if (reduce || !('IntersectionObserver' in window)) { enter(); return; }
-      var shown = false;
+      var shown = false, steps = [];
+      for (var i = 0; i <= 20; i++) steps.push(i / 20);
       new IntersectionObserver(function (entries) {
         entries.forEach(function (e) {
-          if (!shown && e.isIntersecting && e.intersectionRatio >= threshold) { shown = true; enter(); }
+          // "In view" means the given share of the element is showing, or, when the
+          // element is taller than a short screen (a phone turned sideways) allows,
+          // that it fills at least half the screen.
+          var need = Math.min(threshold * e.boundingClientRect.height,
+                              (e.rootBounds ? e.rootBounds.height : window.innerHeight) / 2);
+          if (!shown && e.isIntersecting && e.intersectionRect.height >= need - 1) { shown = true; enter(); }
           else if (shown && !e.isIntersecting) { shown = false; leave(); }
         });
-      }, { threshold: [0, threshold] }).observe(el);
+      }, { threshold: steps }).observe(el);
     }
     // Put elements back to their starting state at once, without animating.
     function snapBack(els, cls, holder) {
