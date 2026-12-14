@@ -476,5 +476,11 @@ body {
   .js .feature { opacity: 0; transform: scale(0.96); transition: opacity 0.7s ease-out, transform 0.7s ease-out; }
   .js .feature.in { opacity: 1; transform: none; }
 }
+/* Give each animated piece its own GPU layer up front. Otherwise Chrome builds the
+   layer (and redraws the card glows) the moment an animation starts, which stutters
+   momentum scrolling as it coasts to a stop. */
+@media (prefers-reduced-motion: no-preference) {
+  .js .real, .js .deks .flip, .js .handmade { will-change: transform, opacity; }
+}
 /* Used by the script to reset a reveal instantly once it's off-screen */
 .js .snap { transition: none !important; }
