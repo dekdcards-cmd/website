@@ -12,32 +12,134 @@
 <link rel="stylesheet" href="/site.css?v=2">
 <script>document.documentElement.classList.add('js');</script>
 <style>
+  /* Home page only. Inner pages and /oldsite keep their own styles. */
   html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+  body { background: #000; }
+
+  /* Hero: one light from above onto a dark table, five card slots, the hand. */
   .hero {
-    min-height: calc(88vh - 60px);
-    min-height: calc(88svh - 60px);
+    position: relative;
+    min-height: calc(90vh - 60px);
+    min-height: calc(90svh - 60px);
     overflow-x: clip; /* swipe sends the cards off to the side */
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 40px 24px 24px;
+    padding: 56px 24px 40px;
     text-align: center;
+    background: radial-gradient(ellipse 55% 45% at 50% 62%, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0) 70%);
   }
-  .hero .brand { margin: 0; }
+  .hero .brand { margin: 0; font-size: 64px; }
+  .hero .tagline { margin-top: 12px; }
   .lede {
-    margin: 44px auto 0;
-    max-width: 22em;
+    margin: 32px auto 0;
+    max-width: 19em;
     font-size: 22px;
     line-height: 1.35;
     font-weight: 600;
+    letter-spacing: -0.01em;
   }
-  .soon { margin: 16px 0 48px; color: var(--muted); font-size: 17px; }
   @media (min-width: 700px) {
-    .hero .brand { font-size: 80px; }
+    .hero .brand { font-size: 88px; }
     .hero .tagline { font-size: 24px; }
-    .lede { font-size: 26px; }
+    .lede { font-size: 28px; }
   }
+
+  .table {
+    display: grid;
+    margin: 56px 0 0;
+    padding: 24px 32px;
+    background: none;
+    border: 0;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .table:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; border-radius: 14px; }
+  .slots, .table .cards {
+    grid-area: 1 / 1;
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    padding: 0;
+  }
+  .slots i, .table .cards span { width: 46px; height: 64px; border-radius: 6px; }
+  .slots i {
+    background: rgba(255, 255, 255, 0.025);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.09);
+  }
+  .table .cards span { box-shadow: 0 10px 24px rgba(0, 0, 0, 0.6); }
+  @media (max-width: 400px) {
+    .slots, .table .cards { gap: 10px; }
+    .slots i, .table .cards span { width: 40px; height: 56px; }
+  }
+  .hint { margin: 14px 0 0; font-size: 14px; color: #5a5a5f; transition: opacity 0.6s ease; }
+  .table.tapped + .hint { opacity: 0; }
+
+  .pill {
+    display: inline-block;
+    margin: 40px 0 0;
+    padding: 10px 20px;
+    border: 1px solid #2c2c2e;
+    border-radius: 999px;
+    color: var(--body);
+    font-size: 15px;
+  }
+
+  /* Sections */
+  .band { padding: 96px 0; }
+  .band h2 { font-size: 2.4rem; letter-spacing: -0.01em; }
+  @media (max-width: 640px) { .band { padding: 72px 0; } .band h2 { font-size: 2rem; } }
+
+  /* The deks: the real cards are the product shot */
+  .dekcards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 340px));
+    justify-content: center;
+    gap: 64px;
+    margin-top: 16px;
+  }
+  @media (max-width: 680px) { .dekcards { grid-template-columns: minmax(0, 320px); gap: 56px; } }
+  .dekcard { margin: 0; min-width: 0; }
+  .dekcard.associates { --glow: rgba(214, 40, 122, 0.35); --dek: #b61d65; }
+  .dekcard.leadership { --glow: rgba(218, 223, 80, 0.25); --dek: #dadf50; }
+  .dekcard:nth-child(1) .card-flip { transform: rotate(-2deg); }
+  .dekcard:nth-child(2) .card-flip { transform: rotate(2deg); }
+  .dekcard .card-flip:hover, .dekcard .card-flip:focus-visible { transform: rotate(0); }
+  .dekcard figcaption { margin-top: 28px; }
+  .dekcard h3 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 4px;
+    font: 700 1.5rem/1.2 var(--serif);
+  }
+  .dekcard h3::before { content: ""; width: 12px; height: 17px; border-radius: 2px; background: var(--dek); flex: none; }
+  .dekcard p { margin: 0; color: var(--body); }
+  .dekcard .count { margin-top: 6px; color: var(--muted); font-size: 15px; }
+  .dekcard .blur-note { color: var(--muted); }
+  .dekcard:has(.flipped) .blur-note { opacity: 1; }
+  .turn { text-align: center; color: #5a5a5f; font-size: 14px; margin: 48px 0 0; }
+
+  /* Ways to use it: three plain columns, no boxes */
+  .uses { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-top: 16px; }
+  @media (max-width: 760px) { .uses { grid-template-columns: 1fr; gap: 32px; } }
+  .use { border-top: 1px solid #222; padding-top: 24px; }
+  .use .mark { display: flex; gap: 5px; margin-bottom: 16px; }
+  .use .mark i { width: 14px; height: 19px; border-radius: 3px; background: var(--green); }
+  .use .mark i.blue { background: var(--blue); }
+  .use h3 { margin: 0 0 8px; font-size: 1.15rem; }
+  .use p { margin: 0; color: var(--body); }
+
+  /* Made by people: quiet, one line under the art */
+  .band.made { padding-top: 24px; }
+  .art { max-width: 760px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  @media (max-width: 560px) { .art { grid-template-columns: repeat(2, 1fr); } }
+  .art img { display: block; width: 100%; height: auto; border-radius: 14px; background: #fff; }
+  .people { text-align: center; color: var(--muted); margin: 28px 0 0; }
+
+  .end { text-align: center; padding: 24px 0 8px; }
+  .end .pill { margin: 0; }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
 </head>
@@ -45,166 +147,90 @@
 <header class="topbar"><a class="brand" href="/" aria-label="Dekd home"><img src="/icon.png" alt="">Dekd</a><nav><a href="#features">Features</a><a href="/about">About</a><a href="/support">Support</a><a href="/privacy">Privacy</a></nav></header>
 
 <section class="hero">
-  <h1 class="brand"><img src="/icon.png" alt="">Dekd<img src="/icon.png" alt=""></h1>
+  <h1 class="brand"><img src="/icon.png" alt="">Dekd</h1>
   <p class="tagline">Cards for Growth</p>
   <p class="lede">A system of card deks designed to help you focus, reflect, and grow.</p>
-  <p class="soon">Coming soon for iPhone and iPad.</p>
-  <button class="cards" type="button" aria-label="Play a card flourish">
-    <span></span><span></span><span></span><span></span><span></span>
+  <button class="table" type="button" aria-label="Play a card flourish">
+    <span class="slots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+    <span class="cards" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span>
   </button>
+  <p class="hint">Tap the cards</p>
+  <p class="pill">Coming soon for iPhone and iPad</p>
+</section>
+
+<section class="band" id="deks">
+  <div class="wrap">
+    <h2>The deks</h2>
+    <p class="sub">Each dek is built around 10 elements.</p>
+    <div class="dekcards">
+      <figure class="dekcard associates">
+        <button class="flip card-flip" type="button" aria-pressed="false" aria-label="Temperament card from the Associates dek. Tap to turn it over.">
+          <span class="flip-inner">
+            <img class="front" src="/img/card-associates-front.webp" width="750" height="1050" alt="Front of the Temperament card: a watercolor flame and a glass of ice water, the dek's element icons down the side, and two reflection questions.">
+            <img class="back" src="/img/card-associates-back.webp" width="750" height="1050" alt="Back of the Temperament card, with five questions about personality and working with others.">
+          </span>
+        </button>
+        <figcaption>
+          <h3>Associates</h3>
+          <p>Conversations for associates and teachers working as a team.</p>
+          <p class="count">60+ cards · 380+ questions</p>
+        </figcaption>
+      </figure>
+      <figure class="dekcard leadership">
+        <button class="flip card-flip" type="button" aria-pressed="false" aria-label="Self-Control card from the Leadership dek. Tap to turn it over.">
+          <span class="flip-inner">
+            <img class="front" src="/img/card-leader-front.webp" width="750" height="1050" alt="Front of the Self-Control card: a figure facing a tall cake, the dek's element icons down the side, and three reflection questions.">
+            <img class="back" src="/img/card-leader-back.webp" width="750" height="1050" alt="Back of the Self-Control card. The first question reads: What can test your cool or make you lose it? The rest are blurred.">
+          </span>
+        </button>
+        <figcaption>
+          <h3>Leadership</h3>
+          <p>For people and teams growing their capacity to lead.</p>
+          <p class="count">50+ cards · 390+ questions<span class="blur-note">More questions in the full dek.</span></p>
+        </figcaption>
+      </figure>
+    </div>
+    <p class="turn">Tap a card to turn it over.</p>
+  </div>
 </section>
 
 <section class="band" id="features">
   <div class="wrap">
-    <h2>Good questions, ready when you are</h2>
-    <p class="sub">Each card opens a conversation worth having, with your team or with yourself.</p>
-    <div class="stats">
-      <div class="stat"><b data-count="2">2</b><span>deks<br>(so far…)</span></div>
-      <div class="stat"><b data-count="100" data-suffix="+">100+</b><span>cards</span></div>
-      <div class="stat"><b data-count="750" data-suffix="+">750+</b><span>questions</span></div>
-    </div>
-  </div>
-</section>
-
-<section class="band showcase">
-  <div class="wrap">
-    <h2>A look at the cards</h2>
-    <p class="sub">One card from each dek. Tap a card to turn it over.</p>
-    <div class="real-cards">
-      <figure class="real">
-        <button class="flip card-flip" type="button" aria-pressed="false" aria-label="Temperament card from the Associates dek. Tap to turn it over.">
-          <span class="flip-inner">
-            <img class="front" src="/img/card-associates-front.webp" width="750" height="1050" loading="lazy" alt="Front of the Temperament card: a watercolor flame and a glass of ice water, the dek's element icons down the side, and two reflection questions.">
-            <img class="back" src="/img/card-associates-back.webp" width="750" height="1050" loading="lazy" alt="Back of the Temperament card, with five questions about personality and working with others.">
-          </span>
-        </button>
-        <figcaption>Associates · Temperament</figcaption>
-      </figure>
-      <figure class="real">
-        <button class="flip card-flip" type="button" aria-pressed="false" aria-label="Self-Control card from the Leadership dek. Tap to turn it over.">
-          <span class="flip-inner">
-            <img class="front" src="/img/card-leader-front.webp" width="750" height="1050" loading="lazy" alt="Front of the Self-Control card: a figure facing a tall cake, the dek's element icons down the side, and three reflection questions.">
-            <img class="back" src="/img/card-leader-back.webp" width="750" height="1050" loading="lazy" alt="Back of the Self-Control card. The first question reads: What can test your cool or make you lose it? The rest are blurred.">
-          </span>
-        </button>
-        <figcaption>Leadership · Self-Control<span class="blur-note">More questions in the full dek.</span></figcaption>
-      </figure>
-    </div>
-  </div>
-</section>
-
-<section class="band">
-  <div class="wrap">
-    <h2>The deks</h2>
-    <p class="sub">Each dek is built around a set of 10 elements. Every card shows its elements down the left side, so related ideas are one tap away. Tap below for more information about each dek.</p>
-    <div class="deks">
-
-      <button class="flip associates" type="button" aria-pressed="false" aria-label="Associates dek. Tap to flip.">
-        <span class="flip-inner">
-          <span class="face front">
-            <span class="dek-kicker">Dek 1</span>
-            <span class="dek-title">Associates</span>
-            <span class="dek-desc">Conversations for associates and teachers working as a team.</span>
-            <span class="specs">
-              <span><b>60+</b> cards</span>
-              <span><b>380+</b> questions</span>
-            </span>
-            <span class="elements">Elements such as Temperament, Feedback, Behavior, and Child Development.</span>
-            <span class="extra">Plus idea and scenario cards with key terms and real situations.</span>
-            <span class="flip-hint">Tap to see who it’s for ↻</span>
-          </span>
-          <span class="face back">
-            <span class="dek-title">Who it’s for</span>
-            <span class="list">
-              <span>Paraprofessionals and associates</span>
-              <span>Teachers who work alongside them</span>
-              <span>Coaches and team leads</span>
-              <span>Training and teacher-prep programs</span>
-            </span>
-            <span class="dek-subhead">Ways to use it</span>
-            <span class="list">
-              <span>Talk through a card or two each week</span>
-              <span>1:1 coaching and check-ins</span>
-              <span>Goal setting and growth plans</span>
-              <span>Onboarding new team members</span>
-            </span>
-            <span class="flip-hint">Tap to flip back ↻</span>
-          </span>
-        </span>
-      </button>
-
-      <button class="flip leadership" type="button" aria-pressed="false" aria-label="Leadership dek. Tap to flip.">
-        <span class="flip-inner">
-          <span class="face front">
-            <span class="dek-kicker">Dek 2</span>
-            <span class="dek-title">Leadership</span>
-            <span class="dek-desc">For people and teams growing their capacity to lead.</span>
-            <span class="specs">
-              <span><b>50+</b> cards</span>
-              <span><b>390+</b> questions</span>
-            </span>
-            <span class="elements">Elements such as Vision, Decide, Communicate, and Belief/Hope.</span>
-            <span class="extra">Half the elements look inward at yourself, half look outward at the people you lead.</span>
-            <span class="flip-hint">Tap to see who it’s for ↻</span>
-          </span>
-          <span class="face back">
-            <span class="dek-title">Who it’s for</span>
-            <span class="list">
-              <span>New and emerging leaders</span>
-              <span>Supervisors and team leads</span>
-              <span>Leadership teams</span>
-              <span>Coaches and mentors</span>
-            </span>
-            <span class="dek-subhead">Ways to use it</span>
-            <span class="list">
-              <span>Personal reflection</span>
-              <span>1:1 mentoring</span>
-              <span>Team meetings and retreats</span>
-              <span>Leadership courses and cohorts</span>
-            </span>
-            <span class="flip-hint">Tap to flip back ↻</span>
-          </span>
-        </span>
-      </button>
-
-    </div>
-  </div>
-</section>
-
-<section class="band handmade-band">
-  <div class="wrap">
-    <div class="handmade">
-      <h2>Made by hand</h2>
-      <p>Every question, illustration, and card is made by a person.<br><strong>No AI writes, draws, or designs the cards.</strong></p>
-      <div class="art-row">
-        <img src="/img/art-fall.webp" width="480" height="480" loading="lazy" alt="Watercolor of a person slipping and falling">
-        <img src="/img/art-bench-press.webp" width="480" height="480" loading="lazy" alt="Watercolor of a person lifting a barbell on a bench">
-        <img src="/img/art-leader-king.webp" width="480" height="480" loading="lazy" alt="Drawing of a crowned figure in a blue cape beside a person with a sash">
-        <img src="/img/art-hourglass.webp" width="480" height="480" loading="lazy" alt="Watercolor of an hourglass">
-      </div>
-      <p class="small">AI did help build the app and this website. <a href="/about">How Dekd is made</a></p>
-    </div>
-  </div>
-</section>
-
-<section class="band">
-  <div class="wrap">
     <h2>Made for reflection, solo or together</h2>
     <p class="sub">Simple tools that keep the focus on the conversation, not the phone.</p>
-    <div class="features">
-      <div class="feature"><h3>Build a hand</h3><p>Pull a few cards into your hand to shape a meeting, a coaching session, or a quiet moment on your own.</p></div>
-      <div class="feature"><h3>Search, browse, or draw</h3><p>Find cards by element or word, browse each dek’s index, or draw a few at random and see where they lead.</p></div>
-      <div class="feature"><h3>Private notes</h3><p>Write notes on any card. They stay on your device unless you choose to share them.</p></div>
-      <div class="feature blue"><h3>Read together in person</h3><p>Group Session shares your hand with a QR code. No internet needed.</p></div>
-      <div class="feature blue"><h3>Read together remotely</h3><p>Coaching Session lets everyone see the same card, wherever they are.</p></div>
-      <div class="feature blue"><h3>Lead a team discussion</h3><p>Presentation puts the questions from your hand on a laptop or TV on the same Wi-Fi, so the whole room can talk through them together.</p></div>
-      <div class="feature"><h3>Guided help</h3><p>Short tutorials and ready-made protocols walk you through each step.</p></div>
-    </div>
-    <div class="closing">
-      <p>Coming soon for iPhone and iPad.</p>
+    <div class="uses">
+      <div class="use">
+        <span class="mark" aria-hidden="true"><i></i></span>
+        <h3>On your own</h3>
+        <p>Build a hand of cards, search by element or word, or draw a few at random. Private notes stay on your device.</p>
+      </div>
+      <div class="use">
+        <span class="mark" aria-hidden="true"><i class="blue"></i><i class="blue"></i></span>
+        <h3>Side by side</h3>
+        <p>Group Session shares your hand with a QR code, no internet needed. Coaching Session shows everyone the same card, wherever they are.</p>
+      </div>
+      <div class="use">
+        <span class="mark" aria-hidden="true"><i class="blue"></i><i class="blue"></i><i class="blue"></i></span>
+        <h3>In front of the room</h3>
+        <p>Presentation puts the questions from your hand on a laptop or TV on the same Wi-Fi, so the whole room can talk them through.</p>
+      </div>
     </div>
   </div>
 </section>
+
+<section class="band made">
+  <div class="wrap">
+    <div class="art">
+      <img src="/img/art-fall.webp" width="480" height="480" loading="lazy" alt="Watercolor of a person slipping and falling">
+      <img src="/img/art-bench-press.webp" width="480" height="480" loading="lazy" alt="Watercolor of a person lifting a barbell on a bench">
+      <img src="/img/art-leader-king.webp" width="480" height="480" loading="lazy" alt="Drawing of a crowned figure in a blue cape beside a person with a sash">
+      <img src="/img/art-hourglass.webp" width="480" height="480" loading="lazy" alt="Watercolor of an hourglass">
+    </div>
+    <p class="people">Cards made by people, for people, with app development help from AI. <a href="/about">How Dekd is made</a></p>
+  </div>
+</section>
+
+<div class="end"><p class="pill">Coming soon for iPhone and iPad</p></div>
 
 <footer class="site-footer">
   <a href="/about">About</a><a href="/support">Support</a><a href="/privacy">Privacy</a>
@@ -396,7 +422,9 @@
       timer = setTimeout(function () { play(); schedule(); }, 3500 + Math.random() * 3000);
     }
 
-    row.addEventListener('click', function () {
+    var table = row.closest('.table');
+    table.addEventListener('click', function () {
+      table.classList.add('tapped');
       if (reduce) { pickBlue(); return; }
       play();
       schedule();
@@ -418,131 +446,8 @@
     document.addEventListener('visibilitychange', schedule);
   })();
 
-  // Scroll reveals: each part plays when it comes into view, and resets once it is
-  // fully off-screen, so it plays again on the way back or on a later visit.
-  (function () {
-    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    function onView(el, threshold, enter, leave) {
-      if (reduce || !('IntersectionObserver' in window)) { enter(); return; }
-      var shown = false, steps = [];
-      for (var i = 0; i <= 20; i++) steps.push(i / 20);
-      new IntersectionObserver(function (entries) {
-        entries.forEach(function (e) {
-          // "In view" means the given share of the element is showing, or, when the
-          // element is taller than a short screen (a phone turned sideways) allows,
-          // that it fills at least half the screen.
-          var need = Math.min(threshold * e.boundingClientRect.height,
-                              (e.rootBounds ? e.rootBounds.height : window.innerHeight) / 2);
-          if (!shown && e.isIntersecting && e.intersectionRect.height >= need - 1) { shown = true; enter(); }
-          else if (shown && !e.isIntersecting) { shown = false; leave(); }
-        });
-      }, { threshold: steps }).observe(el);
-    }
-    // Put elements back to their starting state at once, without animating.
-    function snapBack(els, cls, holder) {
-      els.forEach(function (el) { el.classList.add('snap'); });
-      (holder || els[0]).classList.remove(cls);
-      els.forEach(function (el) { el.classList.remove(cls); void el.offsetWidth; el.classList.remove('snap'); });
-    }
 
-    // By the numbers: count up from zero; the "+" appears when the count lands.
-    var nums = document.querySelectorAll('.stat b[data-count]');
-    var raf = null;
-    if (!reduce) nums.forEach(function (n) { n.textContent = '0'; });
-    onView(document.querySelector('.stats'), 0.6, function () {
-      if (reduce) return;
-      var start = null, dur = 1600;
-      function tick(t) {
-        if (start === null) start = t;
-        var p = Math.min((t - start) / dur, 1);
-        var eased = 1 - Math.pow(1 - p, 3);
-        nums.forEach(function (n) {
-          var v = Math.round(eased * +n.dataset.count);
-          n.textContent = v + (p === 1 ? (n.dataset.suffix || '') : '');
-        });
-        raf = p < 1 ? requestAnimationFrame(tick) : null;
-      }
-      raf = requestAnimationFrame(tick);
-    }, function () {
-      if (raf) cancelAnimationFrame(raf);
-      raf = null;
-      nums.forEach(function (n) { n.textContent = '0'; });
-    });
-
-    // Real cards glide in from the sides, each one as its own spot scrolls into view
-    // (on phones they stack, so the second card waits until you reach it).
-    // The cards start off-screen, so an IntersectionObserver never sees them "enter":
-    // check each card's untransformed layout position on scroll instead.
-    var reals = Array.prototype.slice.call(document.querySelectorAll('.real'));
-    function layoutTop(el) { var y = 0; while (el) { y += el.offsetTop; el = el.offsetParent; } return y; }
-    // Measure the cards' positions once (and again on resize), not on every scroll frame.
-    var realSpots = [];
-    function measureReals() { realSpots = reals.map(function (el) { return [layoutTop(el), el.offsetHeight]; }); }
-    measureReals();
-    window.addEventListener('load', measureReals);
-    window.addEventListener('resize', measureReals);
-    function checkReals() {
-      var top = window.scrollY, bottom = top + window.innerHeight;
-      reals.forEach(function (el, i) {
-        var y = realSpots[i][0], h = realSpots[i][1];
-        var seen = Math.max(0, Math.min(bottom, y + h) - Math.max(top, y)) / h;
-        if (!el.classList.contains('in') && seen >= 0.2) el.classList.add('in');
-        else if (el.classList.contains('in') && seen === 0) snapBack([el], 'in');
-      });
-    }
-    if (reduce) reals.forEach(function (el) { el.classList.add('in'); });
-    else {
-      var realsQueued = false;
-      var queueReals = function () {
-        if (realsQueued) return;
-        realsQueued = true;
-        requestAnimationFrame(function () { realsQueued = false; checkReals(); });
-      };
-      window.addEventListener('scroll', queueReals, { passive: true });
-      window.addEventListener('resize', queueReals);
-      checkReals();
-    }
-
-    // The deks sit stacked, then deal out side by side.
-    var deks = document.querySelector('.deks');
-    var dekCards = Array.prototype.slice.call(deks.querySelectorAll('.flip'));
-    var dealTimer = null;
-    onView(deks, 0.35, function () {
-      dealTimer = setTimeout(function () { deks.classList.add('in'); }, 250);
-    }, function () { clearTimeout(dealTimer); snapBack(dekCards, 'in', deks); });
-
-    var hand = document.querySelector('.handmade');
-    onView(hand, 0.25, function () { hand.classList.add('in'); },
-      function () { snapBack([hand], 'in'); });
-
-    // Feature boxes fade in one at a time. Each box is watched on its own, and the
-    // boxes that come into view together fade in in a random order: on a wide screen
-    // that's all of them at once; on a phone it's one or two as you scroll.
-    var feats = Array.prototype.slice.call(document.querySelectorAll('.feature'));
-    if (reduce || !('IntersectionObserver' in window)) {
-      feats.forEach(function (f) { f.classList.add('in'); });
-    } else {
-      var featObs = new IntersectionObserver(function (entries) {
-        var arriving = [];
-        entries.forEach(function (e) {
-          var f = e.target, on = f.classList.contains('in');
-          if (!on && e.isIntersecting && e.intersectionRatio >= 0.3) arriving.push(f);
-          else if (on && !e.isIntersecting) snapBack([f], 'in');
-        });
-        for (var i = arriving.length - 1; i > 0; i--) {
-          var j = Math.floor(Math.random() * (i + 1)), t = arriving[i];
-          arriving[i] = arriving[j]; arriving[j] = t;
-        }
-        arriving.forEach(function (f, k) {
-          f.style.transitionDelay = (k * 0.22 + Math.random() * 0.1).toFixed(2) + 's';
-          f.classList.add('in');
-        });
-      }, { threshold: [0, 0.3] });
-      feats.forEach(function (f) { featObs.observe(f); });
-    }
-  })();
-
-  // Dek cards flip when tapped.
+  // Real cards turn over when tapped.
   document.querySelectorAll('.flip').forEach(function (card) {
     card.addEventListener('click', function () {
       var on = card.classList.toggle('flipped');

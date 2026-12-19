@@ -1,0 +1,486 @@
+/* Dekd site styles. Matches the app's front menu: black background, the
+   "Dekd" serif wordmark between two icon marks, gray "Cards for Growth",
+   dark rounded panels, and the green/blue card row.
+
+   Fonts: body text uses Inter (free, SIL Open Font License, from
+   rsms.me/inter), hosted here so no outside font service is contacted.
+   The "Dekd" wordmark and headings use each device's own built-in serif. */
+
+@font-face {
+  font-family: "Inter";
+  src: url("/InterVariable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+  --bg: #000;
+  --panel: #262626;
+  --text: #fff;
+  --muted: #8e8e93;
+  --body: #d6d6d6;
+  --green: #67ce67;
+  --blue: #3f8ef7;
+  --orange: #ff9230;
+  --link: #9cc7ff;
+  --serif: ui-serif, "New York", Georgia, "Times New Roman", serif;
+  --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+html, body { margin: 0; background: var(--bg); color: var(--text); }
+/* Stop iPhone Safari from enlarging text when the phone is turned sideways. */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { font: 17px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+a { color: var(--link); }
+
+/* Wordmark: icon · Dekd · icon, as on the app's front menu */
+.brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3em;
+  font: 700 56px/1 var(--serif);
+  color: var(--text);
+  text-decoration: none;
+  letter-spacing: -0.01em;
+}
+.brand img {
+  width: 0.9em;
+  height: 0.9em;
+  border-radius: 22%;
+}
+.tagline {
+  margin: 10px 0 0;
+  text-align: center;
+  color: var(--muted);
+  font-size: 20px;
+}
+
+/* Small header for inner pages */
+.site-header { padding: 28px 20px 0; }
+.site-header .brand { font-size: 32px; }
+
+/* Card row: five cards, one random blue, dropping in like the app */
+.cards {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  padding: 8px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  background: none;
+  border: 0;
+}
+.cards span {
+  width: 32px;
+  height: 44px;
+  border-radius: 4px;
+  background: var(--green);
+  opacity: 0;
+  transform: translateY(-400px) rotate(var(--r));
+  transition:
+    transform 0.9s cubic-bezier(0.34, 1.45, 0.64, 1) var(--d),
+    opacity 0.5s ease-out var(--d);
+}
+.cards span:nth-child(1) { --r: -18deg; --d: 0s; }
+.cards span:nth-child(2) { --r: 10deg;  --d: 0.12s; }
+.cards span:nth-child(3) { --r: -8deg;  --d: 0.24s; }
+.cards span:nth-child(4) { --r: 14deg;  --d: 0.36s; }
+.cards span:nth-child(5) { --r: -12deg; --d: 0.48s; }
+.cards span.blue { background: var(--blue); }
+.cards.landed span { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .cards span { transition: none; }
+}
+
+/* Footer links */
+.site-footer {
+  text-align: center;
+  font-size: 14px;
+  color: var(--muted);
+  padding: 24px 20px 32px;
+}
+.site-footer a { color: var(--muted); text-decoration: none; margin: 0 10px; }
+.site-footer a:hover { color: var(--text); text-decoration: underline; }
+
+/* Inner pages (privacy, support) */
+.page { max-width: 680px; margin: 0 auto; padding: 32px 20px 16px; }
+.page h1 { font: 700 2rem/1.2 var(--serif); margin: 0 0 8px; }
+.page h2 { font-size: 1.2rem; margin: 2.2em 0 0.5em; }
+.page p, .page li { color: var(--body); }
+.page ul { padding-left: 1.2em; }
+.page li { margin-bottom: 0.6em; }
+.page strong { color: var(--text); }
+.page .meta { color: var(--muted); margin: 0 0 2em; }
+.page .panel {
+  background: var(--panel);
+  border-radius: 14px;
+  padding: 4px 20px;
+  margin: 1.5em 0;
+}
+
+/* Friendlier inner pages: rounded panels like the app's menu buttons,
+   section titles marked with a small green card */
+.page .intro { font-size: 1.15rem; color: var(--text); margin: 0 0 1.5em; }
+.page .highlight {
+  background: var(--panel);
+  border-left: 6px solid var(--blue);
+  border-radius: 14px;
+  padding: 16px 20px;
+  margin: 0 0 2em;
+  color: var(--text);
+  font-size: 1.1rem;
+}
+.page .highlight p { margin: 0; color: var(--text); }
+.page .section {
+  background: var(--panel);
+  border-radius: 14px;
+  padding: 18px 20px 6px;
+  margin: 0 0 14px;
+}
+.page .section h2 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 6px;
+  font-size: 1.15rem;
+}
+.page .section h2::before {
+  content: "";
+  flex: none;
+  width: 14px;
+  height: 19px;
+  border-radius: 3px;
+  background: var(--green);
+}
+.page .section.blue h2::before { background: var(--blue); }
+.page .section p { margin: 0 0 12px; }
+.page .section ul { margin: 0 0 12px; }
+.button {
+  display: inline-block;
+  background: var(--orange);
+  color: #000;
+  font-weight: 600;
+  font-size: 1.1rem;
+  text-decoration: none;
+  padding: 14px 26px;
+  border-radius: 16px;
+  margin: 4px 0 1.5em;
+}
+.button:hover { filter: brightness(1.08); }
+
+/* Top menu bar on every page */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 20px;
+  /* Near-solid black, no backdrop blur: the blur made fast scrolling choppy in Chrome. */
+  background: rgba(0, 0, 0, 0.94);
+  border-bottom: 1px solid #1c1c1e;
+}
+.topbar .brand { font-size: 26px; justify-content: flex-start; }
+.topbar .brand img { width: 1em; height: 1em; }
+.topbar nav { display: flex; gap: 6px; }
+.topbar nav a {
+  color: var(--body);
+  text-decoration: none;
+  font-size: 15px;
+  padding: 7px 12px;
+  border-radius: 999px;
+}
+.topbar nav a:hover { background: var(--panel); color: var(--text); }
+.topbar nav a[aria-current="page"] { background: var(--panel); color: var(--text); }
+@media (max-width: 420px) {
+  .topbar { padding: 10px 14px; }
+  .topbar .brand { font-size: 22px; }
+  .topbar nav a { padding: 6px 9px; font-size: 14px; }
+}
+
+/* Front page sections */
+.wrap { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+.band { padding: 56px 0; }
+.band h2 {
+  font: 700 2rem/1.2 var(--serif);
+  text-align: center;
+  margin: 0 0 10px;
+}
+.band .sub {
+  text-align: center;
+  color: var(--muted);
+  margin: 0 auto 32px;
+  max-width: 34em;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+.stat {
+  background: var(--panel);
+  border-radius: 14px;
+  padding: 20px 12px;
+  text-align: center;
+}
+.stat b { display: block; font: 700 2.2rem/1.1 var(--serif); color: var(--text); }
+.stat span { color: var(--muted); font-size: 15px; }
+@media (max-width: 640px) { .stats { gap: 8px; } .stat { padding: 16px 6px; } }
+
+.deks { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 640px) { .deks { grid-template-columns: 1fr; } }
+.dek {
+  border-radius: 14px;
+  padding: 10px;
+  background: var(--dek);
+}
+.dek > div {
+  background: #fff;
+  color: #111;
+  border-radius: 6px;
+  padding: 20px 22px;
+  height: 100%;
+  box-sizing: border-box;
+}
+.dek h3 { font: 700 1.5rem/1.2 var(--serif); margin: 0 0 6px; }
+.dek p { margin: 0 0 8px; color: #333; }
+.dek .count { color: #666; font-size: 15px; margin: 0; }
+.dek.associates { --dek: #b61d65; }
+.dek.leadership { --dek: #dadf50; }
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 14px;
+}
+.feature {
+  background: var(--panel);
+  border-radius: 14px;
+  padding: 18px 20px;
+}
+.feature h3 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 6px;
+  font-size: 1.1rem;
+}
+.feature h3::before {
+  content: "";
+  flex: none;
+  width: 14px;
+  height: 19px;
+  border-radius: 3px;
+  background: var(--green);
+}
+.feature.blue h3::before { background: var(--blue); }
+.feature p { margin: 0; color: var(--body); }
+
+.closing { text-align: center; padding: 40px 0 8px; }
+.closing p { color: var(--muted); margin: 0 0 20px; }
+
+/* "Made by hand" band: a white card, like the app's card faces */
+.handmade {
+  max-width: 640px;
+  margin: 0 auto;
+  background: #fff;
+  color: #111;
+  border-radius: 14px;
+  padding: 30px 28px 22px;
+  text-align: center;
+  box-shadow: 0 0 0 10px var(--green);
+}
+.handmade h2 { color: #111; margin: 0 0 12px; }
+.handmade p { color: #222; font-size: 1.1rem; margin: 0 0 14px; }
+.handmade .small { color: #555; font-size: 15px; }
+.handmade a { color: #1a5fc4; }
+
+/* Narrow phones: show only the icon in the menu bar so all links fit */
+@media (max-width: 480px) {
+  .topbar .brand { font-size: 0; }
+  .topbar .brand img { width: 30px; height: 30px; }
+}
+
+/* Dek flip cards: dek-colored border, white card face, flips on tap */
+.flip {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  perspective: 1400px;
+  -webkit-tap-highlight-color: transparent;
+}
+.flip-inner {
+  display: grid;
+  transition: transform 0.7s cubic-bezier(0.3, 0.8, 0.3, 1);
+  transform-style: preserve-3d;
+}
+.flip.flipped .flip-inner { transform: rotateY(180deg); }
+.face {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: #fff;
+  color: #111;
+  border: 10px solid var(--dek);
+  border-radius: 14px;
+  padding: 22px 22px 18px;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+.face.back { transform: rotateY(180deg); }
+.flip.associates { --dek: #b61d65; --dek-ink: #b61d65; }
+.flip.leadership { --dek: #dadf50; --dek-ink: #6f7310; }
+.dek-kicker { font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--dek-ink); }
+.dek-title { font: 700 1.7rem/1.15 var(--serif); }
+.dek-desc { color: #333; font-size: 1.05rem; }
+.dek-subhead { font-weight: 700; margin-top: 6px; }
+.specs { display: flex; gap: 8px; flex-wrap: wrap; margin: 4px 0; }
+.specs > span {
+  flex: 1 1 0;
+  min-width: 80px;
+  background: #f2f2f4;
+  border-radius: 10px;
+  padding: 10px 8px;
+  text-align: center;
+  color: #555;
+  font-size: 14px;
+}
+.specs b { display: block; font-size: 1.5rem; line-height: 1.1; color: #111; }
+.elements { color: #444; font-size: 14px; line-height: 1.55; }
+.elements i { font-style: normal; font-weight: 600; color: #222; }
+.extra { color: #555; font-size: 14px; }
+.list { display: flex; flex-direction: column; gap: 6px; }
+.list > span { padding-left: 22px; position: relative; color: #222; }
+.list > span::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.35em;
+  width: 10px;
+  height: 14px;
+  border-radius: 2px;
+  background: var(--dek);
+}
+.flip-hint { margin-top: auto; padding-top: 8px; font-size: 14px; font-weight: 600; color: var(--dek-ink); }
+@media (prefers-reduced-motion: reduce) {
+  .flip-inner { transition: none; }
+}
+
+/* Real cards: actual card images that flip, square corners like the app */
+.real-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 330px));
+  justify-content: center;
+  gap: 40px;
+  margin-top: 8px;
+}
+@media (max-width: 640px) { .real-cards { grid-template-columns: minmax(0, 320px); gap: 36px; } }
+.real { margin: 0; }
+.card-flip { transition: transform 0.4s ease; }
+.real:nth-child(1) .card-flip { transform: rotate(-2deg); }
+.real:nth-child(2) .card-flip { transform: rotate(2deg); }
+.card-flip:hover, .card-flip:focus-visible { transform: rotate(0); }
+.card-flip img {
+  grid-area: 1 / 1;
+  display: block;
+  width: 100%;
+  height: auto;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 22px 50px rgba(255, 255, 255, 0.07);
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+.card-flip img.back { transform: rotateY(180deg); }
+.real figcaption { margin-top: 16px; text-align: center; color: var(--muted); font-size: 15px; }
+
+/* Small watercolor tiles inside the "Made by hand" box */
+.art-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 4px 0 18px; }
+.art-row img { display: block; width: 100%; height: auto; }
+@media (max-width: 520px) { .art-row { grid-template-columns: repeat(2, 1fr); } }
+@media (prefers-reduced-motion: reduce) { .card-flip { transition: none; } }
+.card-flip .flip-inner { grid-template-columns: minmax(0, 1fr); }
+.real { min-width: 0; }
+
+/* Depth: one page-long fade, black at the top and bottom, dark gray in the middle */
+body {
+  background: linear-gradient(to bottom, #000 0%, #000 12%, #1a1a1c 38%, #1a1a1c 62%, #000 88%, #000 100%);
+}
+
+/* Depth: a soft rectangular glow in each dek's color around its real card */
+.real:nth-child(1) { --glow: rgba(214, 40, 122, 0.35); }
+.real:nth-child(2) { --glow: rgba(218, 223, 80, 0.25); }
+.card-flip img { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 0 36px 2px var(--glow); }
+.showcase { overflow: hidden; }
+
+/* Real cards: rounded corners like a printed card (1/8" on a 2.5" x 3.5" card) */
+.card-flip img { border-radius: 5% / 3.57%; }
+
+/* Anything that flips: a turn-over cursor (Dekd-orange circular arrows, dark outline
+   so it shows on both the white card and the dark page), and, where a mouse
+   can hover, a slight turn toward flipping as a hint. */
+.flip {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cg fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7.9 16.8A12.5 12.5 0 0 1 31.3 14.7M33.1 9.0L31.3 14.7L25.8 12.4M32.1 23.2A12.5 12.5 0 0 1 8.7 25.3M6.9 31.0L8.7 25.3L14.2 27.6' stroke='%23000' stroke-width='6.5'/%3E%3Cpath d='M7.9 16.8A12.5 12.5 0 0 1 31.3 14.7M33.1 9.0L31.3 14.7L25.8 12.4M32.1 23.2A12.5 12.5 0 0 1 8.7 25.3M6.9 31.0L8.7 25.3L14.2 27.6' stroke='%23ff9230' stroke-width='3.5'/%3E%3C/g%3E%3C/svg%3E") 20 20, pointer;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .flip:hover .flip-inner { transform: rotateY(-14deg); }
+  .flip.flipped:hover .flip-inner { transform: rotateY(166deg); }
+}
+
+/* Self-Control's back is partly blurred (a Full Dek card): say so, but only
+   while the back is showing. Space is kept so the page doesn't jump. */
+.blur-note { display: block; font-size: 14px; opacity: 0; transition: opacity 0.3s ease; }
+.real:has(.flipped) .blur-note { opacity: 1; }
+
+/* Scroll reveals (front page). Hidden starting states apply only when
+   scripts run and motion is allowed; otherwise everything shows as-is. */
+.stat b { font-variant-numeric: tabular-nums; }
+.handmade-band { padding: 88px 0; }
+@media (prefers-reduced-motion: no-preference) {
+  /* Real cards glide in from off-screen, left card from the left, right from the right */
+  .js .real {
+    opacity: 0;
+    transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.6s ease-out;
+  }
+  .js .real:nth-child(1) { transform: translateX(-70vw) rotate(-14deg); }
+  .js .real:nth-child(2) { transform: translateX(70vw) rotate(14deg); transition-delay: 0.12s; }
+  .js .real.in { opacity: 1; transform: none; }
+
+  /* Deks start stacked in the middle, Dek 1 on top, then deal out side by side */
+  .js .deks .flip { transition: transform 0.9s cubic-bezier(0.3, 0.9, 0.3, 1); }
+  .js .deks .associates { position: relative; z-index: 2; transform: translateX(calc(50% + 8px)) rotate(-2deg); }
+  .js .deks .leadership { transform: translateX(calc(-50% - 8px)) rotate(3deg); }
+  .js .deks.in .flip { transform: none; }
+  @media (max-width: 640px) {
+    .js .deks .associates { transform: rotate(-2deg); }
+    .js .deks .leadership { transform: translateY(calc(-100% - 16px)) rotate(3deg); }
+  }
+
+  /* Made by hand rises in */
+  .js .handmade { opacity: 0; transform: translateY(40px); transition: opacity 0.8s ease-out, transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .js .handmade.in { opacity: 1; transform: none; }
+
+  /* Feature boxes fade in one at a time (random order and delays set by script) */
+  .js .feature { opacity: 0; transform: scale(0.96); transition: opacity 0.7s ease-out, transform 0.7s ease-out; }
+  .js .feature.in { opacity: 1; transform: none; }
+}
+/* Give each animated piece its own GPU layer up front. Otherwise Chrome builds the
+   layer (and redraws the card glows) the moment an animation starts, which stutters
+   momentum scrolling as it coasts to a stop. */
+@media (prefers-reduced-motion: no-preference) {
+  .js .real, .js .deks .flip, .js .handmade { will-change: transform, opacity; }
+}
+/* Used by the script to reset a reveal instantly once it's off-screen */
+.js .snap { transition: none !important; }
