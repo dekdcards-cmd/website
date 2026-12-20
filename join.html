@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Join a Presentation — Dekd</title>
+<meta name="description" content="Follow along with a Dekd Presentation on your laptop or projector.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/icon.png">
+<link rel="apple-touch-icon" href="/icon.png">
+<link rel="preload" href="/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="/" aria-label="Dekd home"><img src="/icon.png" alt="">Dekd</a><nav><a href="/#features">Features</a><a href="/join" aria-current="page">Join</a><a href="/about">About</a><a href="/support">Support</a><a href="/privacy">Privacy</a></nav></header>
+<main class="page">
+<h1>Join a Presentation</h1>
+<p class="intro">Type the code shown on the presenter’s phone.</p>
+<form class="join" id="join">
+  <input id="code" name="code" type="text" placeholder="Enter session code" aria-label="Session code"
+         autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" required>
+  <button class="button" type="submit">Go</button>
+</form>
+</main>
+<footer class="site-footer"><a href="/">Home</a><a href="/about">About</a><a href="/support">Support</a><a href="/privacy">Privacy</a></footer>
+<script>
+// Change this one line if the relay moves (e.g. to https://present.dekd.app/).
+const RELAY_PREFIX = 'https://dekd-presentation.dekd-cards.workers.dev/';
+document.getElementById('join').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const code = document.getElementById('code').value.trim();
+  if (code) location.href = RELAY_PREFIX + encodeURIComponent(code) + '/';
+});
+</script>
+</body>
+</html>

@@ -203,6 +203,11 @@ a { color: var(--link); }
   .topbar .brand { font-size: 22px; }
   .topbar nav a { padding: 6px 9px; font-size: 14px; }
 }
+@media (max-width: 400px) {
+  .topbar { gap: 8px; }
+  .topbar nav { gap: 2px; }
+  .topbar nav a { padding: 6px 7px; }
+}
 
 /* Front page sections */
 .wrap { max-width: 960px; margin: 0 auto; padding: 0 20px; }
@@ -484,3 +489,18 @@ body {
 }
 /* Used by the script to reset a reveal instantly once it's off-screen */
 .js .snap { transition: none !important; }
+
+/* Join a Presentation: code field + Go */
+.join { display: flex; gap: 10px; flex-wrap: wrap; }
+.join input {
+  flex: 1 1 220px;
+  min-width: 0;
+  font: 500 1.1rem var(--sans);
+  color: var(--text);
+  background: var(--panel);
+  border: 1px solid #3a3a3c;
+  border-radius: 16px;
+  padding: 14px 18px;
+}
+.join input:focus { outline: 2px solid var(--orange); outline-offset: 1px; }
+.join .button { margin: 0; border: 0; cursor: pointer; font-family: var(--sans); }
