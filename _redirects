@@ -1,4 +1,4 @@
 # Direct Presentation links: dekd.app/join/<code> opens that room on the relay.
 # /join itself (no code) stays the type-a-code page. If the relay moves, also change RELAY_PREFIX in join.html.
-/join/:code https://dekd-presentation.dekd-cards.workers.dev/:code/ 302
-/join/:code/ https://dekd-presentation.dekd-cards.workers.dev/:code/ 302
+/join/:code https://present.dekd.app/:code/ 302
+/join/:code/ https://present.dekd.app/:code/ 302

@@ -24,12 +24,22 @@
 </main>
 <footer class="site-footer"><a href="/">Home</a><a href="/about">About</a><a href="/support">Support</a><a href="/privacy">Privacy</a></footer>
 <script>
-// Change this one line if the relay moves (e.g. to https://present.dekd.app/).
-const RELAY_PREFIX = 'https://dekd-presentation.dekd-cards.workers.dev/';
+// If the relay moves, change this and _redirects.
+const RELAY_PREFIX = 'https://present.dekd.app/';
+const input = document.getElementById('code');
+input.addEventListener('input', () => input.setCustomValidity(''));
 document.getElementById('join').addEventListener('submit', (e) => {
   e.preventDefault();
-  const code = document.getElementById('code').value.trim();
-  if (code) location.href = RELAY_PREFIX + encodeURIComponent(code) + '/';
+  // Codes are one word plus two digits (bluefox07); forgive spaces, hyphens, capitals,
+  // and a whole pasted link (only its last part is the code).
+  const typed = input.value.trim().replace(/\/+$/, '').split('/').pop();
+  const code = typed.toLowerCase().replace(/[^a-z0-9]/g, '');
+  if (/^[a-z]+[0-9]{2}$/.test(code)) {
+    location.href = RELAY_PREFIX + code + '/';
+  } else {
+    input.setCustomValidity('Check the code. It ends in two numbers, like bluefox07.');
+    input.reportValidity();
+  }
 });
 </script>
 </body>
