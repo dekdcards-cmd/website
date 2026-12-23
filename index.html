@@ -96,48 +96,95 @@
       border-radius: 5% / 3.57%;
       pointer-events: none;
     }
-    .flank.left { left: -3vw; transform: translateY(-50%) rotate(-9deg); box-shadow: 0 0 0 1px rgba(255,255,255,.08), 0 0 40px 2px rgba(214, 40, 122, 0.3); }
+    .flank.left { left: -3vw; transform: translateY(-50%) rotate(-9deg); box-shadow: 0 0 0 1px rgba(255,255,255,.08), 0 0 40px 2px rgba(150, 20, 165, 0.4); }
     .flank.right { right: -3vw; transform: translateY(-46%) rotate(8deg); box-shadow: 0 0 0 1px rgba(255,255,255,.08), 0 0 40px 2px rgba(218, 223, 80, 0.22); }
     .hero > :not(.flank) { position: relative; z-index: 1; }
   }
 
   /* Sections */
-  .band { padding: 96px 0; }
+  .band { padding: 64px 0; }
   .band h2 { font-size: 2.4rem; letter-spacing: -0.01em; }
-  @media (max-width: 640px) { .band { padding: 72px 0; } .band h2 { font-size: 2rem; } }
+  @media (max-width: 640px) { .band { padding: 44px 0; } .band h2 { font-size: 2rem; } }
 
-  /* The deks: the real cards are the product shot */
-  .dekcards {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 340px));
-    justify-content: center;
-    gap: 64px;
-    margin-top: 16px;
+  /* Presentation: the phone in your hand beside the screen on the wall */
+  .wide { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+  .stage { display: grid; grid-template-columns: 232px minmax(0, 1fr); gap: 32px; align-items: center; margin-top: 48px; }
+  .phone {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 12px 7px;
+    border-radius: 34px;
+    background: #000;
+    box-shadow: 0 0 0 2px #48484a, 0 24px 60px rgba(0, 0, 0, 0.6);
   }
-  @media (max-width: 680px) { .dekcards { grid-template-columns: minmax(0, 320px); gap: 56px; } }
-  .dekcard { margin: 0; min-width: 0; }
-  .dekcard.associates { --glow: rgba(214, 40, 122, 0.35); --dek: #b61d65; }
-  .dekcard.leadership { --glow: rgba(218, 223, 80, 0.25); --dek: #dadf50; }
-  .dekcard:nth-child(1) .card-flip { transform: rotate(-2deg); }
-  .dekcard:nth-child(2) .card-flip { transform: rotate(2deg); }
-  .dekcard .card-flip:hover, .dekcard .card-flip:focus-visible { transform: rotate(0); }
-  .dekcard figcaption { margin-top: 28px; }
-  .dekcard h3 {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin: 0 0 4px;
-    font: 700 1.5rem/1.2 var(--serif);
-  }
-  .dekcard h3::before { content: ""; width: 12px; height: 17px; border-radius: 2px; background: var(--dek); flex: none; }
-  .dekcard p { margin: 0; color: var(--body); }
-  .dekcard .count { margin-top: 6px; color: var(--muted); font-size: 15px; }
-  .dekcard .blur-note { color: var(--muted); }
-  .dekcard:has(.flipped) .blur-note { opacity: 1; }
-  .turn { text-align: center; color: #5a5a5f; font-size: 14px; margin: 48px 0 0; }
+  .phone img { display: block; width: 100%; height: auto; border-radius: 24px; }
 
-  /* Ways to use it: three plain columns, no boxes */
-  .uses { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-top: 16px; }
+  /* The big screen is HTML, not a screenshot, so its text stays sharp at any
+     size. Colors and layout follow CardDeck/WebHost.html. */
+  .screen { container-type: inline-size; border-radius: 14px; background: #000; box-shadow: 0 0 0 2px #48484a, 0 24px 60px rgba(0, 0, 0, 0.6); overflow: hidden; }
+  .s-bar { display: flex; align-items: center; gap: 1cqw; padding: 1cqw 1.6cqw; border-bottom: 1px solid #333; font-size: 1.6cqw; font-weight: 600; line-height: 1.2; }
+  .s-bar img { width: 2.4cqw; height: 2.4cqw; border-radius: 22%; }
+  .s-bar b { font: 700 1.7cqw/1 var(--serif); margin-right: 0.8cqw; }
+  .s-bar time { margin-left: auto; color: var(--muted); font-size: 2.4cqw; font-weight: 700; line-height: 1; }
+  .s-main { display: grid; gap: 1.2cqw; padding: 1.4cqw; }
+  .s-card { background: #1c1c1e; border: 1px solid #333; border-radius: 1.1cqw; padding: 1.7cqw; }
+  .s-title { font-size: 2.6cqw; font-weight: 700; line-height: 1.1; margin: 0 0 1.4cqw; }
+  .s-body { display: grid; grid-template-columns: 16cqw minmax(0, 1fr); gap: 1.4cqw; }
+  .s-label { font-size: 1.05cqw; font-weight: 700; line-height: 1; letter-spacing: 0.06em; color: var(--orange); margin: 0 0 0.9cqw; }
+  .s-el { display: flex; flex-direction: column; align-items: flex-start; gap: 0.55cqw; }
+  .s-el span { font-size: 1.2cqw; font-weight: 600; line-height: 1.4; padding: 0.3cqw 1cqw; border: 1px solid #333; border-radius: 99px; color: var(--muted); }
+  .s-el .on { background: var(--green); border-color: var(--green); color: #000; }
+  .s-qs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1cqw; }
+  .s-qs p { margin: 0; padding: 1.1cqw 1.2cqw; border: 1px solid #333; border-radius: 1cqw; font-size: 1.55cqw; font-weight: 600; line-height: 1.33; color: var(--body); }
+  .s-prompt { border: 1px solid #ff3b30; border-radius: 1.1cqw; background: rgba(255, 59, 48, 0.08); padding: 1.1cqw 1.7cqw; font-size: 1.8cqw; font-weight: 600; line-height: 1.35; }
+  .s-prompt b { display: block; margin-bottom: 0.5cqw; font-size: 1.05cqw; letter-spacing: 0.06em; color: #ff453a; }
+  .stage-note { text-align: center; color: var(--muted); font-size: 15px; margin: 32px 0 0; }
+  @media (max-width: 860px) {
+    /* Small screens: same content, reflowed at a readable size */
+    .stage { grid-template-columns: minmax(0, 1fr); gap: 28px; margin-top: 32px; }
+    .phone { width: 220px; margin: 0 auto; }
+    .s-bar { gap: 8px; padding: 10px 14px; font-size: 14px; }
+    .s-bar img { width: 22px; height: 22px; }
+    .s-bar b { font-size: 16px; margin-right: 4px; }
+    .s-bar time { font-size: 20px; }
+    .s-main { gap: 12px; padding: 12px; }
+    .s-prompt { border-radius: 12px; padding: 12px 14px; font-size: 16px; }
+    .s-prompt b { font-size: 12px; margin-bottom: 4px; }
+    .s-card { border-radius: 12px; padding: 16px; }
+    .s-title { font-size: 24px; margin-bottom: 12px; }
+    .s-body { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .s-elements { display: none; }
+    .s-qs { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+    .s-qs p { font-size: 16px; padding: 12px 14px; border-radius: 10px; }
+    .s-qs p:nth-child(n+5) { display: none; }
+  }
+
+  /* Reflection in three cards */
+  .star { color: var(--muted); font-weight: 400; }
+  .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px; margin-top: 40px; }
+  .step { min-width: 0; --glow: rgba(150, 20, 165, 0.35); }
+  .step > img { display: block; width: 100%; height: auto; border-radius: 5% / 3.57%; box-shadow: 0 0 36px 2px var(--glow); }
+  .step h3 { margin: 28px 0 4px; font: 700 1.4rem/1.2 var(--serif); }
+  .step p { margin: 0; color: var(--body); }
+  .step .turn { margin-top: 8px; color: var(--muted); font-size: 14px; }
+  @media (max-width: 760px) {
+    /* Swipe sideways; the next card peeks in from the edge */
+    .steps { display: flex; gap: 24px; margin: 0 -20px; padding: 36px 32px 12px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: 32px; scrollbar-width: none; }
+    .steps::-webkit-scrollbar { display: none; }
+    .step { flex: 0 0 min(72vw, 280px); scroll-snap-align: start; }
+  }
+
+  /* The deks, compact */
+  .deklist { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin-top: 16px; }
+  .dekrow { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 22px; align-items: center; }
+  .dekrow img { display: block; width: 100%; height: auto; border-radius: 5% / 3.57%; }
+  .dekrow h3 { margin: 0 0 4px; font: 700 1.5rem/1.2 var(--serif); }
+  .dekrow p { margin: 0; color: var(--body); }
+  .dekrow .count { margin-top: 6px; color: var(--muted); font-size: 15px; }
+  @media (max-width: 760px) { .deklist { grid-template-columns: 1fr; gap: 36px; } }
+
+  /* Ways to use it: two plain columns, no boxes */
+  .uses { display: grid; grid-template-columns: repeat(2, 1fr); gap: 40px; margin-top: 16px; }
   @media (max-width: 760px) { .uses { grid-template-columns: 1fr; gap: 32px; } }
   .use { border-top: 1px solid #222; padding-top: 24px; }
   .use .mark { display: flex; gap: 5px; margin-bottom: 16px; }
@@ -162,9 +209,8 @@
 <header class="topbar"><a class="brand" href="/" aria-label="Dekd home"><img src="/icon.png" alt="">Dekd</a><nav><a href="#features">Features</a><a href="/join">Join</a><a href="/about">About</a><a href="/support">Support</a><a href="/privacy">Privacy</a></nav></header>
 
 <section class="hero">
-  <img class="flank left" src="/img/card-associates-freshstart-front.webp" width="750" height="1050" alt="" aria-hidden="true">
-  <!-- Placeholder: swap for a second Leadership card front when one is ready. -->
-  <img class="flank right" src="/img/card-leader-front.webp" width="750" height="1050" alt="" aria-hidden="true">
+  <img class="flank left" src="/img/card-associates-freshstart.webp" width="750" height="1050" alt="" aria-hidden="true">
+  <img class="flank right" src="/img/card-leadership-selfcontrol.webp" width="750" height="1050" alt="" aria-hidden="true">
   <h1 class="brand"><img src="/icon.png" alt="">Dekd</h1>
   <p class="tagline">Cards for Growth</p>
   <p class="lede">A system of card deks designed to help you focus, reflect, and grow.</p>
@@ -175,46 +221,90 @@
   <p class="pill">Coming soon for iPhone and iPad</p>
 </section>
 
+<section class="band" id="features">
+  <div class="wide">
+    <h2><span class="nb">One phone.</span> <span class="nb">The whole room.</span></h2>
+    <p class="sub">Presentation mode puts the questions from your hand on a computer, so everyone can talk them through together.</p>
+    <div class="stage">
+      <div class="phone"><img src="/img/phone-temperament.webp" width="750" height="1296" alt="Dekd on an iPhone showing the Temperament card, with a Pick a Card prompt for the person leading the meeting."></div>
+      <div class="screen" role="img" aria-label="The computer screen in Presentation mode: the Temperament card's eight numbered questions, the dek's 10 elements, and a prompt to choose an element and explore a couple of cards as a team.">
+        <div class="s-bar"><img src="/icon.png" alt=""><b>Dekd</b><span>Associate Dek</span><time>1:02</time></div>
+        <div class="s-main">
+          <div class="s-prompt"><b>PICK A CARD</b>Choose 1 of the 10 elements to explore as a team. After that, select a couple of cards to explore further as a team.</div>
+          <div class="s-card">
+            <p class="s-title">Temperament</p>
+            <div class="s-body">
+              <div class="s-elements"><p class="s-label">ELEMENTS</p><div class="s-el"><span class="on">Temperament</span><span>Personal Growth</span><span>Feedback</span><span>Relationships</span><span>Collaboration</span><span>Ethics and the Law</span><span>Instruction</span><span>Behavior</span><span>Child Development</span><span>Systems</span></div></div>
+              <div class="s-qs">
+              <p>1. Everyone is wired a little differently. How you respond to stress, how social you are, or even your tolerance for loud noises all contribute to how you navigate your day.</p>
+              <p>2. What natural traits or tendencies do you bring to your work?</p>
+              <p>3. How would your students or co-workers describe you?</p>
+              <p>4. What personality traits are most difficult for you to partner with?</p>
+              <p>5. What temperaments do you most quickly gel with? (Describe your best friends.)</p>
+              <p>6. Is there any baggage you bring from past experiences that might be a roadblock to your work now?</p>
+              <p>7. What are leadership roles or tasks that you have excelled at? What is a task that would push your natural tendencies?</p>
+              <p>8. When is a time you connected or struggled with a difference in temperament with a student?</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="stage-note">Only the person leading needs the app. The computer just needs a web browser.</p>
+  </div>
+</section>
+
+<section class="band" id="meeting">
+  <div class="wrap">
+    <h2>Meaningful reflection in three cards<span class="star">*</span></h2>
+    <div class="steps">
+      <div class="step">
+        <img src="/img/card-associates-elements.webp" width="750" height="1050" loading="lazy" alt="Element Descriptions card, listing Temperament, Personal Growth, Feedback, Relationships and Collaboration.">
+        <h3>Start with the elements</h3>
+        <p>Each person names one that’s a strength and one that’s a weakness.</p>
+      </div>
+      <div class="step">
+        <button class="flip card-flip" type="button" aria-pressed="false" aria-label="Temperament card from the Associates dek. Tap to turn it over.">
+          <span class="flip-inner">
+            <img class="front" src="/img/card-associates-temperament-front.webp" width="750" height="1050" alt="Front of the Temperament card: a watercolor flame and a glass of ice water, the dek's element icons down the side, and two reflection questions.">
+            <img class="back" src="/img/card-associates-temperament-back.webp" width="750" height="1050" alt="Back of the Temperament card, with five questions about personality and working with others.">
+          </span>
+        </button>
+        <h3>Pick a card</h3>
+        <p>Choose an element together, then talk through a card or two.</p>
+        <p class="turn">Tap the card to turn it over.</p>
+      </div>
+      <div class="step">
+        <img src="/img/card-associates-next-steps.webp" width="750" height="1050" loading="lazy" alt="Next Steps card: Consider/Reflect, Commit/Act, Connect, Cue and Calendar.">
+        <h3>Leave with next steps</h3>
+        <p>End with a takeaway, an action, and a date to reflect again.</p>
+      </div>
+    </div>
+    <p class="stage-note">* From the Associates dek, one example of a dek.</p>
+  </div>
+</section>
+
 <section class="band" id="deks">
   <div class="wrap">
     <h2>The deks</h2>
     <p class="sub">Each dek is built around 10 elements.</p>
-    <div class="dekcards">
-      <figure class="dekcard associates">
-        <button class="flip card-flip" type="button" aria-pressed="false" aria-label="Temperament card from the Associates dek. Tap to turn it over.">
-          <span class="flip-inner">
-            <img class="front" src="/img/card-associates-front.webp" width="750" height="1050" alt="Front of the Temperament card: a watercolor flame and a glass of ice water, the dek's element icons down the side, and two reflection questions.">
-            <img class="back" src="/img/card-associates-back.webp" width="750" height="1050" alt="Back of the Temperament card, with five questions about personality and working with others.">
-          </span>
-        </button>
-        <figcaption>
-          <h3>Associates</h3>
-          <p>Conversations for associates and teachers working as a team.</p>
-          <p class="count">60+ cards · 380+ questions</p>
-        </figcaption>
-      </figure>
-      <figure class="dekcard leadership">
-        <button class="flip card-flip" type="button" aria-pressed="false" aria-label="Self-Control card from the Leadership dek. Tap to turn it over.">
-          <span class="flip-inner">
-            <img class="front" src="/img/card-leader-front.webp" width="750" height="1050" alt="Front of the Self-Control card: a figure facing a tall cake, the dek's element icons down the side, and three reflection questions.">
-            <img class="back" src="/img/card-leader-back.webp" width="750" height="1050" alt="Back of the Self-Control card. The first question reads: What can test your cool or make you lose it? The rest are blurred.">
-          </span>
-        </button>
-        <figcaption>
-          <h3>Leadership</h3>
-          <p>For people and teams growing their capacity to lead.</p>
-          <p class="count">50+ cards · 390+ questions<span class="blur-note">More questions in the full dek.</span></p>
-        </figcaption>
-      </figure>
+    <div class="deklist">
+      <div class="dekrow">
+        <img src="/img/card-associates-temperament-front.webp" width="750" height="1050" loading="lazy" alt="">
+        <div><h3>Associates</h3><p>Conversations for associates and teachers working as a team.</p><p class="count">60+ cards · 380+ questions</p></div>
+      </div>
+      <div class="dekrow">
+        <img src="/img/card-leadership-selfcontrol.webp" width="750" height="1050" loading="lazy" alt="">
+        <div><h3>Leadership</h3><p>For people and teams growing their capacity to lead.</p><p class="count">50+ cards · 390+ questions</p></div>
+      </div>
     </div>
-    <p class="turn">Tap a card to turn it over.</p>
   </div>
 </section>
 
-<section class="band" id="features">
+<section class="band" id="solo">
   <div class="wrap">
-    <h2>Made for reflection, solo or together</h2>
-    <p class="sub">Simple tools that keep the focus on the conversation, not the phone.</p>
+    <h2>No big screen needed</h2>
+    <p class="sub">Dekd works just as well for one or two.</p>
     <div class="uses">
       <div class="use">
         <span class="mark" aria-hidden="true"><i></i></span>
@@ -225,11 +315,6 @@
         <span class="mark" aria-hidden="true"><i class="blue"></i><i class="blue"></i></span>
         <h3>Side by side</h3>
         <p>Group Session shares your hand with a QR code, no internet needed. Remote Session shows everyone the same card, wherever they are.</p>
-      </div>
-      <div class="use">
-        <span class="mark" aria-hidden="true"><i class="blue"></i><i class="blue"></i><i class="blue"></i></span>
-        <h3>In front of the room</h3>
-        <p>Presentation mode puts the questions from your hand to a computer so the whole room can talk through them together.</p>
       </div>
     </div>
   </div>
